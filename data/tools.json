@@ -43,6 +43,20 @@
       "votes": 310
     },
     {
+      "id": "opencut",
+      "name": "OpenCut",
+      "category": "Design & Video",
+      "pricing": "Open Source / Free",
+      "replaces": "CapCut",
+      "description": "The open-source video editor designed for creators wanting a familiar feel without subscriptions.",
+      "url": "https://opencut.app",
+      "tags": ["Open Source", "Video Editor", "CapCut Alternative"],
+      "selfHostable": true,
+      "migrationDifficulty": "Easy",
+      "monthlyCostSaved": 10,
+      "votes": 245
+    },
+    {
       "id": "gimp",
       "name": "GIMP",
       "category": "Design & Video",
@@ -69,6 +83,34 @@
       "migrationDifficulty": "Medium",
       "monthlyCostSaved": 30,
       "votes": 165
+    },
+    {
+      "id": "nuclear",
+      "name": "Nuclear",
+      "category": "Productivity",
+      "pricing": "Open Source / Free",
+      "replaces": "Spotify / YouTube Music",
+      "description": "Streaming music player that fetches from free sources like YouTube, Bandcamp, and SoundCloud.",
+      "url": "https://nuclear.js.org",
+      "tags": ["Open Source", "Music", "Streaming"],
+      "selfHostable": true,
+      "migrationDifficulty": "Easy",
+      "monthlyCostSaved": 11,
+      "votes": 340
+    },
+    {
+      "id": "cap-recorder",
+      "name": "Cap",
+      "category": "Productivity",
+      "pricing": "Open Source / Free",
+      "replaces": "Loom / Screen Studio",
+      "description": "Open source screen recorder for Mac and Windows with seamless sharing.",
+      "url": "https://cap.so",
+      "tags": ["Open Source", "Screen Recorder", "Loom Alternative"],
+      "selfHostable": true,
+      "migrationDifficulty": "Easy",
+      "monthlyCostSaved": 15,
+      "votes": 210
     },
     {
       "id": "plane",
@@ -125,6 +167,48 @@
       "migrationDifficulty": "Medium",
       "monthlyCostSaved": 20,
       "votes": 180
+    },
+    {
+      "id": "open-webui",
+      "name": "Open WebUI",
+      "category": "AI & LLMs",
+      "pricing": "Open Source / Free",
+      "replaces": "ChatGPT Plus / Claude Pro",
+      "description": "Feature-rich, self-hosted AI interface supporting Ollama, OpenAI, and local models.",
+      "url": "https://github.com/open-webui/open-webui",
+      "tags": ["Open Source", "AI", "Self-Hostable"],
+      "selfHostable": true,
+      "migrationDifficulty": "Easy",
+      "monthlyCostSaved": 20,
+      "votes": 412
+    },
+    {
+      "id": "fooocus",
+      "name": "Fooocus",
+      "category": "AI & LLMs",
+      "pricing": "Open Source / Free",
+      "replaces": "Midjourney / DALL-E",
+      "description": "Open source offline AI image generator combining Stable Diffusion and Midjourney learnings.",
+      "url": "https://github.com/lllyasviel/Fooocus",
+      "tags": ["Open Source", "AI Image Generation", "Local"],
+      "selfHostable": true,
+      "migrationDifficulty": "Easy",
+      "monthlyCostSaved": 30,
+      "votes": 350
+    },
+    {
+      "id": "anythingllm",
+      "name": "AnythingLLM",
+      "category": "AI & LLMs",
+      "pricing": "Open Source / Free",
+      "replaces": "Custom RAG / Cloud Chatbots",
+      "description": "All-in-one desktop & self-hosted AI application to chat with your documents privately.",
+      "url": "https://useanything.com",
+      "tags": ["Open Source", "AI", "Documents"],
+      "selfHostable": true,
+      "migrationDifficulty": "Medium",
+      "monthlyCostSaved": 40,
+      "votes": 275
     }
   ]
 }

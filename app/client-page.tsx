@@ -24,16 +24,26 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
   const [selfHostableOnly, setSelfHostableOnly] = useState(false)
   const [selectedToolsForCalc, setSelectedToolsForCalc] = useState<string[]>([])
   const [votedTools, setVotedTools] = useState<string[]>([])
+  
+  // Modal state
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [formSubmitted, setFormSubmitted] = useState(false)
+  const [formData, setFormData] = useState({
+    name: '',
+    replaces: '',
+    url: '',
+    category: 'Productivity',
+    description: '',
+    pricing: 'Open Source / Free'
+  })
 
-  const categories = ['All', 'Productivity', 'Design & Video', 'Development']
+  const categories = ['All', 'Productivity', 'Design & Video', 'Development', 'AI & LLMs']
 
   const handleVote = (id: string) => {
     if (votedTools.includes(id)) {
-      // Remove vote if clicked again (toggle off)
       setTools(tools.map(t => t.id === id ? { ...t, votes: t.votes - 1 } : t))
       setVotedTools(votedTools.filter(toolId => toolId !== id))
     } else {
-      // Add vote
       setTools(tools.map(t => t.id === id ? { ...t, votes: t.votes + 1 } : t))
       setVotedTools([...votedTools, id])
     }
@@ -65,6 +75,11 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
     return matchesSearch && matchesCategory && matchesSelfHost
   })
 
+  const handleSubmitTool = (e: React.FormEvent) => {
+    e.preventDefault()
+    setFormSubmitted(true)
+  }
+
   return (
     <div className="max-w-6xl mx-auto px-4 py-16">
       {/* Hero Section */}
@@ -77,31 +92,39 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
           Stop overpaying for software subscriptions.
         </h1>
         <p className="text-lg text-slate-600 mb-10 leading-relaxed">
-          Discover hand-picked open-source, free, and self-hosted alternatives to expensive proprietary tools.
+          Discover hand-picked open-source, free, and self-hosted alternatives to expensive proprietary and AI tools.
         </p>
 
-        {/* Search Bar */}
-        <div className="relative max-w-xl mx-auto mb-8">
-          <input
-            type="text"
-            placeholder="Search software (e.g. Notion, Photoshop, Jira)..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full px-4 py-4 pl-12 bg-white border border-slate-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent text-slate-900 text-sm transition"
-          />
-          <svg
-            className="absolute left-4 top-4 h-5 w-5 text-slate-400"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="1.5"
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+        {/* Action Buttons & Search */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
+          <div className="relative w-full max-w-md">
+            <input
+              type="text"
+              placeholder="Search software (e.g. ChatGPT, Notion, Figma)..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full px-4 py-3.5 pl-12 bg-white border border-slate-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent text-slate-900 text-sm transition"
             />
-          </svg>
+            <svg
+              className="absolute left-4 top-4 h-5 w-5 text-slate-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="1.5"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
+            </svg>
+          </div>
+          <button
+            onClick={() => { setFormSubmitted(false); setIsModalOpen(true); }}
+            className="w-full sm:w-auto bg-indigo-600 text-white font-medium px-6 py-3.5 rounded-xl hover:bg-indigo-700 transition text-sm shadow-sm"
+          >
+            Submit Tool
+          </button>
         </div>
 
         {/* Category & Self-Host Filters */}
@@ -241,6 +264,122 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
               </div>
             )
           })}
+        </div>
+      )}
+
+      {/* Submit Tool Modal */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs px-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 relative animate-in fade-in zoom-in-95 duration-150">
+            <button
+              onClick={() => setIsModalOpen(false)}
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+
+            <h3 className="text-xl font-semibold text-slate-900 mb-1">Submit a Tool</h3>
+            <p className="text-xs text-slate-500 mb-6">
+              Suggest an open-source or free alternative. Submissions are reviewed before going live.
+            </p>
+
+            {formSubmitted ? (
+              <div className="text-center py-8">
+                <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <h4 className="font-semibold text-slate-900 mb-1">Submission Received!</h4>
+                <p className="text-xs text-slate-600 mb-6">Thank you for contributing. We will review your suggestion shortly.</p>
+                <button
+                  onClick={() => setIsModalOpen(false)}
+                  className="w-full bg-slate-900 text-white font-medium py-2.5 rounded-xl text-xs hover:bg-slate-800 transition"
+                >
+                  Close
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmitTool} className="space-y-4 text-left">
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 mb-1">Tool Name</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Open WebUI"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Replaces (Paid Tool)</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. ChatGPT Plus"
+                      value={formData.replaces}
+                      onChange={(e) => setFormData({ ...formData, replaces: e.target.value })}
+                      className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Category</label>
+                    <select
+                      value={formData.category}
+                      onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                      className="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 bg-white"
+                    >
+                      <option value="Productivity">Productivity</option>
+                      <option value="Design & Video">Design & Video</option>
+                      <option value="Development">Development</option>
+                      <option value="AI & LLMs">AI & LLMs</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 mb-1">Website URL</label>
+                  <input
+                    type="url"
+                    required
+                    placeholder="https://..."
+                    value={formData.url}
+                    onChange={(e) => setFormData({ ...formData, url: e.target.value })}
+                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 mb-1">Short Description</label>
+                  <textarea
+                    required
+                    rows={2}
+                    placeholder="Briefly describe the tool..."
+                    value={formData.description}
+                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 resize-none"
+                  />
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    className="w-full bg-indigo-600 text-white font-medium py-3 rounded-xl text-sm hover:bg-indigo-700 transition shadow-sm"
+                  >
+                    Submit for Review
+                  </button>
+                  <p className="text-[11px] text-slate-400 text-center mt-3">
+                    Want instant featured placement? Contact us for sponsorship options.
+                  </p>
+                </div>
+              </form>
+            )}
+          </div>
         </div>
       )}
 
