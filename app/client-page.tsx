@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { translations } from '../data/translations'
 
 interface Tool {
   id: string
@@ -24,7 +25,8 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
   const [selfHostableOnly, setSelfHostableOnly] = useState(false)
   const [selectedToolsForCalc, setSelectedToolsForCalc] = useState<string[]>([])
   const [votedTools, setVotedTools] = useState<string[]>([])
-  
+  const [lang, setLang] = useState<'en' | 'fr' | 'ar' | 'de'>('en')
+
   // Modal state
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [formSubmitted, setFormSubmitted] = useState(false)
@@ -36,6 +38,9 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
     description: '',
     pricing: 'Open Source / Free'
   })
+
+  const t = translations[lang]
+  const isRtl = lang === 'ar'
 
   const categories = ['All', 'Productivity', 'Design & Video', 'Development', 'AI & LLMs']
 
@@ -81,18 +86,48 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-16">
+    <div className={`max-w-6xl mx-auto px-4 py-12 ${isRtl ? 'rtl' : 'ltr'}`} dir={isRtl ? 'rtl' : 'ltr'}>
+      {/* Top Language Bar */}
+      <div className="flex justify-end mb-6">
+        <div className="inline-flex bg-white border border-slate-200 rounded-lg p-1 text-xs font-medium text-slate-600 shadow-xs">
+          <button
+            onClick={() => setLang('en')}
+            className={`px-3 py-1 rounded-md transition ${lang === 'en' ? 'bg-slate-900 text-white' : 'hover:bg-slate-50'}`}
+          >
+            English
+          </button>
+          <button
+            onClick={() => setLang('fr')}
+            className={`px-3 py-1 rounded-md transition ${lang === 'fr' ? 'bg-slate-900 text-white' : 'hover:bg-slate-50'}`}
+          >
+            Français
+          </button>
+          <button
+            onClick={() => setLang('ar')}
+            className={`px-3 py-1 rounded-md transition ${lang === 'ar' ? 'bg-slate-900 text-white' : 'hover:bg-slate-50'}`}
+          >
+            العربية
+          </button>
+          <button
+            onClick={() => setLang('de')}
+            className={`px-3 py-1 rounded-md transition ${lang === 'de' ? 'bg-slate-900 text-white' : 'hover:bg-slate-50'}`}
+          >
+            Deutsch
+          </button>
+        </div>
+      </div>
+
       {/* Hero Section */}
       <div className="text-center max-w-3xl mx-auto mb-16">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium mb-6 border border-slate-200">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          Curated Open Source & Cost-Saving Alternatives
+          {t.badge}
         </div>
         <h1 className="text-4xl font-semibold tracking-tight text-slate-900 sm:text-6xl mb-6">
-          Stop overpaying for software subscriptions.
+          {t.title}
         </h1>
         <p className="text-lg text-slate-600 mb-10 leading-relaxed">
-          Discover hand-picked open-source, free, and self-hosted alternatives to expensive proprietary and AI tools.
+          {t.subtitle}
         </p>
 
         {/* Action Buttons & Search */}
@@ -100,13 +135,13 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
           <div className="relative w-full max-w-md">
             <input
               type="text"
-              placeholder="Search software (e.g. ChatGPT, Notion, Figma)..."
+              placeholder={t.searchPlaceholder}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-4 py-3.5 pl-12 bg-white border border-slate-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent text-slate-900 text-sm transition"
+              className={`w-full px-4 py-3.5 ${isRtl ? 'pr-12 pl-4' : 'pl-12 pr-4'} bg-white border border-slate-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent text-slate-900 text-sm transition`}
             />
             <svg
-              className="absolute left-4 top-4 h-5 w-5 text-slate-400"
+              className={`absolute ${isRtl ? 'right-4' : 'left-4'} top-4 h-5 w-5 text-slate-400`}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -123,7 +158,7 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
             onClick={() => { setFormSubmitted(false); setIsModalOpen(true); }}
             className="w-full sm:w-auto bg-indigo-600 text-white font-medium px-6 py-3.5 rounded-xl hover:bg-indigo-700 transition text-sm shadow-sm"
           >
-            Submit Tool
+            {t.submitTool}
           </button>
         </div>
 
@@ -139,7 +174,7 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
                   : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
               }`}
             >
-              {cat}
+              {cat === 'All' ? t.all : cat === 'Productivity' ? t.productivity : cat === 'Design & Video' ? t.design : cat === 'Development' ? t.development : t.ai}
             </button>
           ))}
           <label className="flex items-center gap-2 ml-2 cursor-pointer bg-white border border-slate-200 px-3.5 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 transition">
@@ -149,7 +184,7 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
               onChange={(e) => setSelfHostableOnly(e.target.checked)}
               className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
             />
-            Self-hostable only
+            {t.selfHostableOnly}
           </label>
         </div>
       </div>
@@ -158,13 +193,13 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
       <div className="bg-slate-900 text-white rounded-2xl p-8 mb-16 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-800">
         <div>
           <div className="text-xs uppercase tracking-wider text-indigo-400 font-semibold mb-1">Interactive Tool</div>
-          <h3 className="text-xl font-semibold mb-2">Calculate your annual software savings</h3>
+          <h3 className="text-xl font-semibold mb-2">{t.calcTitle}</h3>
           <p className="text-slate-400 text-sm max-w-lg">
-            Click &ldquo;Add to Calc&rdquo; on any tool card below to compute your potential yearly savings instantly.
+            {t.calcSubtitle}
           </p>
         </div>
         <div className="bg-slate-800/80 backdrop-blur px-8 py-5 rounded-xl text-center border border-slate-700/60 min-w-[200px]">
-          <div className="text-xs text-slate-400 uppercase font-medium tracking-wider mb-1">Estimated Savings</div>
+          <div className="text-xs text-slate-400 uppercase font-medium tracking-wider mb-1">{t.estimatedSavings}</div>
           <div className="text-3xl font-bold text-emerald-400">${totalMonthlySaved * 12} <span className="text-xs font-normal text-slate-400">/year</span></div>
         </div>
       </div>
@@ -207,7 +242,7 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
                           ? 'bg-indigo-50 border-indigo-200 text-indigo-700 font-medium' 
                           : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                       }`}
-                      title="Upvote tool (click again to remove)"
+                      title="Upvote tool"
                     >
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 15l7-7 7 7" />
@@ -217,7 +252,7 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
                   </div>
 
                   <p className="text-xs text-slate-500 mb-4 font-medium">
-                    Replaces <span className="text-slate-900 font-semibold">{tool.replaces}</span>
+                    {t.replaces} <span className="text-slate-900 font-semibold">{tool.replaces}</span>
                   </p>
                   
                   <p className="text-slate-600 text-xs leading-relaxed mb-6">{tool.description}</p>
@@ -228,7 +263,7 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
                     {tool.selfHostable && (
                       <span className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-medium">Self-hosted</span>
                     )}
-                    <span className="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Migration: {tool.migrationDifficulty}</span>
+                    <span className="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">{t.migration}: {tool.migrationDifficulty}</span>
                     {tool.tags.map((tag, i) => (
                       <span key={i} className="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">
                         {tag}
@@ -245,7 +280,7 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
                           : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
                       }`}
                     >
-                      {isSelectedForCalc ? 'Added to Calc' : 'Add to Calc'}
+                      {isSelectedForCalc ? t.addedVal : t.addVal}
                     </button>
 
                     <a
@@ -254,7 +289,7 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
                       rel="noopener noreferrer"
                       className="flex-1 text-center bg-slate-100 text-slate-900 font-medium py-2 rounded-lg hover:bg-slate-200 transition text-xs flex items-center justify-center gap-1"
                     >
-                      <span>Visit</span>
+                      <span>{t.visit}</span>
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                       </svg>
@@ -270,7 +305,7 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
       {/* Submit Tool Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs px-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 relative animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 relative text-left">
             <button
               onClick={() => setIsModalOpen(false)}
               className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1"
@@ -280,7 +315,7 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
               </svg>
             </button>
 
-            <h3 className="text-xl font-semibold text-slate-900 mb-1">Submit a Tool</h3>
+            <h3 className="text-xl font-semibold text-slate-900 mb-1">{t.submitTool}</h3>
             <p className="text-xs text-slate-500 mb-6">
               Suggest an open-source or free alternative. Submissions are reviewed before going live.
             </p>
@@ -302,13 +337,13 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmitTool} className="space-y-4 text-left">
+              <form onSubmit={handleSubmitTool} className="space-y-4">
                 <div>
                   <label className="block text-xs font-medium text-slate-700 mb-1">Tool Name</label>
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Open WebUI"
+                    placeholder="e.g. OpenCut"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600"
@@ -321,7 +356,7 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
                     <input
                       type="text"
                       required
-                      placeholder="e.g. ChatGPT Plus"
+                      placeholder="e.g. CapCut"
                       value={formData.replaces}
                       onChange={(e) => setFormData({ ...formData, replaces: e.target.value })}
                       className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600"
@@ -385,9 +420,9 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
 
       {/* About Section */}
       <section id="about" className="mt-32 border-t border-slate-200 pt-20 max-w-2xl mx-auto text-center">
-        <h2 className="text-2xl font-semibold text-slate-900 mb-4">About AltBase</h2>
+        <h2 className="text-2xl font-semibold text-slate-900 mb-4">{t.aboutTitle}</h2>
         <p className="text-slate-600 text-sm leading-relaxed mb-6">
-          AltBase is a clean, minimalist directory built to help developers, designers, and teams cut down software subscription bloat. We curate reliable open-source, free, and self-hosted alternatives to expensive proprietary tools.
+          {t.aboutDesc}
         </p>
       </section>
     </div>
