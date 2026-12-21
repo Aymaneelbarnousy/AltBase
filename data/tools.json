@@ -83,6 +83,48 @@
       "migrationDifficulty": "Easy",
       "monthlyCostSaved": 15,
       "votes": 215
+    },
+    {
+      "id": "penpot",
+      "name": "Penpot",
+      "category": "Design & Video",
+      "pricing": "Open Source / Free",
+      "replaces": "Figma",
+      "description": "Open-source web-based collaborative design and prototyping tool for teams.",
+      "url": "https://penpot.app",
+      "tags": ["Open Source", "Design", "Figma Alternative"],
+      "selfHostable": true,
+      "migrationDifficulty": "Medium",
+      "monthlyCostSaved": 15,
+      "votes": 240
+    },
+    {
+      "id": "excalidraw",
+      "name": "Excalidraw",
+      "category": "Productivity",
+      "pricing": "Open Source / Free",
+      "replaces": "Miro",
+      "description": "Virtual whiteboard for sketching hand-drawn like diagrams and wireframes.",
+      "url": "https://excalidraw.com",
+      "tags": ["Open Source", "Whiteboard", "Diagrams"],
+      "selfHostable": true,
+      "migrationDifficulty": "Easy",
+      "monthlyCostSaved": 10,
+      "votes": 315
+    },
+    {
+      "id": "nocodb",
+      "name": "NocoDB",
+      "category": "Productivity",
+      "pricing": "Open Source / Free",
+      "replaces": "Airtable",
+      "description": "Open source Airtable alternative that turns any database into a smart spreadsheet.",
+      "url": "https://nocodb.com",
+      "tags": ["Open Source", "Database", "Airtable Alternative"],
+      "selfHostable": true,
+      "migrationDifficulty": "Medium",
+      "monthlyCostSaved": 20,
+      "votes": 180
     }
   ]
 }

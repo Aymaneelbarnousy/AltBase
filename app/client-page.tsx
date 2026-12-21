@@ -28,9 +28,15 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
   const categories = ['All', 'Productivity', 'Design & Video', 'Development']
 
   const handleVote = (id: string) => {
-    if (votedTools.includes(id)) return
-    setTools(tools.map(t => t.id === id ? { ...t, votes: t.votes + 1 } : t))
-    setVotedTools([...votedTools, id])
+    if (votedTools.includes(id)) {
+      // Remove vote if clicked again (toggle off)
+      setTools(tools.map(t => t.id === id ? { ...t, votes: t.votes - 1 } : t))
+      setVotedTools(votedTools.filter(toolId => toolId !== id))
+    } else {
+      // Add vote
+      setTools(tools.map(t => t.id === id ? { ...t, votes: t.votes + 1 } : t))
+      setVotedTools([...votedTools, id])
+    }
   }
 
   const toggleCalcTool = (id: string) => {
@@ -131,7 +137,7 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
           <div className="text-xs uppercase tracking-wider text-indigo-400 font-semibold mb-1">Interactive Tool</div>
           <h3 className="text-xl font-semibold mb-2">Calculate your annual software savings</h3>
           <p className="text-slate-400 text-sm max-w-lg">
-            Click &ldquo;Add to Calculator&rdquo; on any tool card below to compute your potential yearly savings instantly.
+            Click &ldquo;Add to Calc&rdquo; on any tool card below to compute your potential yearly savings instantly.
           </p>
         </div>
         <div className="bg-slate-800/80 backdrop-blur px-8 py-5 rounded-xl text-center border border-slate-700/60 min-w-[200px]">
@@ -178,7 +184,7 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
                           ? 'bg-indigo-50 border-indigo-200 text-indigo-700 font-medium' 
                           : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                       }`}
-                      title="Upvote tool"
+                      title="Upvote tool (click again to remove)"
                     >
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 15l7-7 7 7" />

@@ -27,5 +27,5 @@ A lightweight, lightning-fast directory designed to help users discover free, op
   - **Migration Difficulty & Badges**: Displays difficulty ratings (Easy, Medium, Hard) and self-hostable badges.
   - **Community Upvoting**: Interactive upvote counter with clean SVG icons.
 - **Design Upgrade (No-Slop Refinement)**: Completely removed all emoji icons (`🔥`, `💰`, `🚀`), replacing them with minimalist SVG icons, clean borders, professional typography, and a Vercel/Linear-inspired SaaS aesthetic.
-- **Analytics Integration Placeholder**: Added a privacy-friendly analytics script placeholder slot in `app/layout.tsx` for easy setup with Umami, Plausible, or Google Analytics.
+- **Analytics Integration Live**: Added Umami Cloud tracking script (`9ec8da90-51c8-44d5-bbc6-f315234215bb`) to `app/layout.tsx`.
 - **Build Success**: Successfully ran `npm run build` with zero errors, generating optimized static pages ready for deployment on Vercel.
