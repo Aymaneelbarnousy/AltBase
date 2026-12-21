@@ -27,14 +27,6 @@ export default function RootLayout({
             <nav className="flex items-center gap-6 text-sm font-medium text-slate-600">
               <a href="/" className="hover:text-indigo-600">Explore</a>
               <a href="#about" className="hover:text-indigo-600">About</a>
-              <a 
-                href="https://github.com/Aymaneelbarnousy/AltBase/issues/new?title=Suggest%20New%20Tool&body=Tool%20Name:%0AAlternative%20to:%0AWebsite%20URL:%0A%0A*(Note:%20Free%20submissions%20are%20reviewed%20by%20the%20maintainer.%20Want%20to%20feature%20your%20tool%20instantly?%20Contact%20us%20for%20sponsored%20placement!)*" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition"
-              >
-                Submit Tool
-              </a>
             </nav>
           </div>
         </header>
