@@ -1,0 +1,88 @@
+{
+  "tools": [
+    {
+      "id": "appflowy",
+      "name": "AppFlowy",
+      "category": "Productivity",
+      "pricing": "Open Source / Free",
+      "replaces": "Notion",
+      "description": "An open-source alternative to Notion. You are in control of your data and privacy.",
+      "url": "https://www.appflowy.io",
+      "tags": ["Open Source", "Self-Hostable", "Note-taking"],
+      "selfHostable": true,
+      "migrationDifficulty": "Easy",
+      "monthlyCostSaved": 10,
+      "votes": 142
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "category": "Productivity",
+      "pricing": "Free for personal use",
+      "replaces": "Notion / Evernote",
+      "description": "A powerful and extensible knowledge base that works on local Markdown files.",
+      "url": "https://obsidian.md",
+      "tags": ["Local-first", "Markdown", "Note-taking"],
+      "selfHostable": true,
+      "migrationDifficulty": "Medium",
+      "monthlyCostSaved": 10,
+      "votes": 289
+    },
+    {
+      "id": "davinci-resolve",
+      "name": "DaVinci Resolve",
+      "category": "Design & Video",
+      "pricing": "Freemium",
+      "replaces": "Adobe Premiere Pro",
+      "description": "Professional editing, color correction, visual effects, and audio post-production all in one tool.",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "tags": ["Professional", "Video Editing", "Free Tier"],
+      "selfHostable": false,
+      "migrationDifficulty": "Hard",
+      "monthlyCostSaved": 55,
+      "votes": 310
+    },
+    {
+      "id": "gimp",
+      "name": "GIMP",
+      "category": "Design & Video",
+      "pricing": "Open Source / Free",
+      "replaces": "Adobe Photoshop",
+      "description": "A cross-platform image editor available for GNU/Linux, OS X, Windows and more.",
+      "url": "https://www.gimp.org",
+      "tags": ["Open Source", "Image Editing", "Photoshop Alternative"],
+      "selfHostable": true,
+      "migrationDifficulty": "Medium",
+      "monthlyCostSaved": 55,
+      "votes": 198
+    },
+    {
+      "id": "inkscape",
+      "name": "Inkscape",
+      "category": "Design & Video",
+      "pricing": "Open Source / Free",
+      "replaces": "Adobe Illustrator",
+      "description": "Professional vector graphics editor for Linux, Windows and macOS.",
+      "url": "https://inkscape.org",
+      "tags": ["Open Source", "Vector", "Illustrator Alternative"],
+      "selfHostable": true,
+      "migrationDifficulty": "Medium",
+      "monthlyCostSaved": 30,
+      "votes": 165
+    },
+    {
+      "id": "plane",
+      "name": "Plane",
+      "category": "Development",
+      "pricing": "Open Source / Free",
+      "replaces": "Linear / Jira",
+      "description": "Open source project management tool to manage issues, sprints, and product roadmaps.",
+      "url": "https://plane.so",
+      "tags": ["Open Source", "Project Management", "Jira Alternative"],
+      "selfHostable": true,
+      "migrationDifficulty": "Easy",
+      "monthlyCostSaved": 15,
+      "votes": 215
+    }
+  ]
+}
