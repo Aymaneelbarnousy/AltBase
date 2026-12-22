@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { translations } from '../data/translations'
 
 interface Tool {
@@ -26,18 +26,6 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
   const [selectedToolsForCalc, setSelectedToolsForCalc] = useState<string[]>([])
   const [votedTools, setVotedTools] = useState<string[]>([])
   const [lang, setLang] = useState<'en' | 'fr' | 'ar' | 'de'>('en')
-
-  // Modal state
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [formSubmitted, setFormSubmitted] = useState(false)
-  const [formData, setFormData] = useState({
-    name: '',
-    replaces: '',
-    url: '',
-    category: 'Productivity',
-    description: '',
-    pricing: 'Open Source / Free'
-  })
 
   const t = translations[lang]
   const isRtl = lang === 'ar'
@@ -80,9 +68,19 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
     return matchesSearch && matchesCategory && matchesSelfHost
   })
 
-  const handleSubmitTool = (e: React.FormEvent) => {
-    e.preventDefault()
-    setFormSubmitted(true)
+  // Open Tally popup modal
+  const openTallyModal = () => {
+    // @ts-ignore
+    if (typeof window !== 'undefined' && window.Tally) {
+      // @ts-ignore
+      window.Tally.openPopup('5X2zON', {
+        layout: 'modal',
+        width: 500,
+        overlay: true,
+      })
+    } else {
+      window.open('https://tally.so/r/5X2zON', '_blank')
+    }
   }
 
   return (
@@ -155,7 +153,7 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
             </svg>
           </div>
           <button
-            onClick={() => { setFormSubmitted(false); setIsModalOpen(true); }}
+            onClick={openTallyModal}
             className="w-full sm:w-auto bg-indigo-600 text-white font-medium px-6 py-3.5 rounded-xl hover:bg-indigo-700 transition text-sm shadow-sm"
           >
             {t.submitTool}
@@ -225,16 +223,16 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
               <div key={tool.id} className="bg-white border border-slate-200/80 rounded-xl p-6 shadow-xs hover:shadow-md transition flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-[11px] font-medium px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md">
+                    <span className="text-[11px] font-medium px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md notranslate" translate="no">
                       {tool.category}
                     </span>
-                    <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">
+                    <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md notranslate" translate="no">
                       {tool.pricing}
                     </span>
                   </div>
                   
                   <div className="flex items-start justify-between mb-1">
-                    <h3 className="text-lg font-semibold text-slate-900">{tool.name}</h3>
+                    <h3 className="text-lg font-semibold text-slate-900 notranslate" translate="no">{tool.name}</h3>
                     <button
                       onClick={() => handleVote(tool.id)}
                       className={`flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-md border transition ${
@@ -252,7 +250,7 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
                   </div>
 
                   <p className="text-xs text-slate-500 mb-4 font-medium">
-                    {t.replaces} <span className="text-slate-900 font-semibold">{tool.replaces}</span>
+                    {t.replaces} <span className="text-slate-900 font-semibold notranslate" translate="no">{tool.replaces}</span>
                   </p>
                   
                   <p className="text-slate-600 text-xs leading-relaxed mb-6">{tool.description}</p>
@@ -265,7 +263,7 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
                     )}
                     <span className="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">{t.migration}: {tool.migrationDifficulty}</span>
                     {tool.tags.map((tag, i) => (
-                      <span key={i} className="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">
+                      <span key={i} className="bg-slate-100 text-slate-600 px-2 py-0.5 rounded notranslate" translate="no">
                         {tag}
                       </span>
                     ))}
@@ -299,122 +297,6 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
               </div>
             )
           })}
-        </div>
-      )}
-
-      {/* Submit Tool Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs px-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 relative text-left">
-            <button
-              onClick={() => setIsModalOpen(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-
-            <h3 className="text-xl font-semibold text-slate-900 mb-1">{t.submitTool}</h3>
-            <p className="text-xs text-slate-500 mb-6">
-              Suggest an open-source or free alternative. Submissions are reviewed before going live.
-            </p>
-
-            {formSubmitted ? (
-              <div className="text-center py-8">
-                <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <h4 className="font-semibold text-slate-900 mb-1">Submission Received!</h4>
-                <p className="text-xs text-slate-600 mb-6">Thank you for contributing. We will review your suggestion shortly.</p>
-                <button
-                  onClick={() => setIsModalOpen(false)}
-                  className="w-full bg-slate-900 text-white font-medium py-2.5 rounded-xl text-xs hover:bg-slate-800 transition"
-                >
-                  Close
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmitTool} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Tool Name</label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. OpenCut"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">Replaces (Paid Tool)</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. CapCut"
-                      value={formData.replaces}
-                      onChange={(e) => setFormData({ ...formData, replaces: e.target.value })}
-                      className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">Category</label>
-                    <select
-                      value={formData.category}
-                      onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                      className="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 bg-white"
-                    >
-                      <option value="Productivity">Productivity</option>
-                      <option value="Design & Video">Design & Video</option>
-                      <option value="Development">Development</option>
-                      <option value="AI & LLMs">AI & LLMs</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Website URL</label>
-                  <input
-                    type="url"
-                    required
-                    placeholder="https://..."
-                    value={formData.url}
-                    onChange={(e) => setFormData({ ...formData, url: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Short Description</label>
-                  <textarea
-                    required
-                    rows={2}
-                    placeholder="Briefly describe the tool..."
-                    value={formData.description}
-                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 resize-none"
-                  />
-                </div>
-
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    className="w-full bg-indigo-600 text-white font-medium py-3 rounded-xl text-sm hover:bg-indigo-700 transition shadow-sm"
-                  >
-                    Submit for Review
-                  </button>
-                  <p className="text-[11px] text-slate-400 text-center mt-3">
-                    Want instant featured placement? Contact us for sponsorship options.
-                  </p>
-                </div>
-              </form>
-            )}
-          </div>
         </div>
       )}
 

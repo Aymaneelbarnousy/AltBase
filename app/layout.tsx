@@ -19,6 +19,8 @@ export default function RootLayout({
           src="https://cloud.umami.is/script.js" 
           data-website-id="9ec8da90-51c8-44d5-bbc6-f315234215bb"
         />
+        {/* Tally Widget Script */}
+        <script async src="https://tally.so/widgets/embed.js" />
       </head>
       <body className="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
         <header className="border-b bg-white sticky top-0 z-50">
