@@ -301,7 +301,7 @@
       "pricing": "Open Source / Free",
       "replaces": "Runway Gen-3 / Pika",
       "description": "State-of-the-art open-source video generation model with high-fidelity motion and strong prompt adherence.",
-      "url": "https://github.com/genmoai/mochi",
+      "url": "https://genmo.ai",
       "tags": ["Open Source", "AI Video", "Generation"],
       "selfHostable": true,
       "migrationDifficulty": "Hard",
