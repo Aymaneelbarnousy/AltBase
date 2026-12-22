@@ -127,6 +127,90 @@
       "votes": 215
     },
     {
+      "id": "n8n",
+      "name": "n8n",
+      "category": "Development",
+      "pricing": "Fair-Code / Free",
+      "replaces": "Zapier / Make",
+      "description": "Powerful workflow automation tool with node-based logic and hundreds of integrations.",
+      "url": "https://n8n.io",
+      "tags": ["Automation", "Self-Hostable", "Zapier Alternative"],
+      "selfHostable": true,
+      "migrationDifficulty": "Medium",
+      "monthlyCostSaved": 30,
+      "votes": 380
+    },
+    {
+      "id": "listmonk",
+      "name": "Listmonk",
+      "category": "Development",
+      "pricing": "Open Source / Free",
+      "replaces": "Mailchimp",
+      "description": "High-performance, self-hosted newsletter and mailing list manager with analytics.",
+      "url": "https://listmonk.app",
+      "tags": ["Open Source", "Newsletter", "Email Marketing"],
+      "selfHostable": true,
+      "migrationDifficulty": "Medium",
+      "monthlyCostSaved": 25,
+      "votes": 195
+    },
+    {
+      "id": "zulip",
+      "name": "Zulip",
+      "category": "Productivity",
+      "pricing": "Open Source / Free",
+      "replaces": "Slack",
+      "description": "Powerful open-source team chat combining real-time chat with threaded email-like conversations.",
+      "url": "https://zulip.com",
+      "tags": ["Open Source", "Chat", "Slack Alternative"],
+      "selfHostable": true,
+      "migrationDifficulty": "Medium",
+      "monthlyCostSaved": 12,
+      "votes": 220
+    },
+    {
+      "id": "jitsi",
+      "name": "Jitsi Meet",
+      "category": "Productivity",
+      "pricing": "Open Source / Free",
+      "replaces": "Zoom / Google Meet",
+      "description": "Secure, fully encrypted, 100% open-source video conferencing with no accounts required.",
+      "url": "https://jitsi.org",
+      "tags": ["Open Source", "Video", "Zoom Alternative"],
+      "selfHostable": true,
+      "migrationDifficulty": "Easy",
+      "monthlyCostSaved": 15,
+      "votes": 290
+    },
+    {
+      "id": "docmost",
+      "name": "Docmost",
+      "category": "Productivity",
+      "pricing": "Open Source / Free",
+      "replaces": "Confluence / Notion",
+      "description": "Open-source collaborative wiki and documentation software for team knowledge bases.",
+      "url": "https://docmost.com",
+      "tags": ["Open Source", "Wiki", "Documentation"],
+      "selfHostable": true,
+      "migrationDifficulty": "Easy",
+      "monthlyCostSaved": 10,
+      "votes": 175
+    },
+    {
+      "id": "formbricks",
+      "name": "Formbricks",
+      "category": "Development",
+      "pricing": "Open Source / Free",
+      "replaces": "Typeform",
+      "description": "Open-source experience management platform for interactive surveys and user feedback.",
+      "url": "https://formbricks.com",
+      "tags": ["Open Source", "Surveys", "Typeform Alternative"],
+      "selfHostable": true,
+      "migrationDifficulty": "Easy",
+      "monthlyCostSaved": 25,
+      "votes": 160
+    },
+    {
       "id": "penpot",
       "name": "Penpot",
       "category": "Design & Video",
@@ -209,6 +293,20 @@
       "migrationDifficulty": "Medium",
       "monthlyCostSaved": 40,
       "votes": 275
+    },
+    {
+      "id": "mochi-1",
+      "name": "Mochi 1",
+      "category": "AI & LLMs",
+      "pricing": "Open Source / Free",
+      "replaces": "Runway Gen-3 / Pika",
+      "description": "State-of-the-art open-source video generation model with high-fidelity motion and strong prompt adherence.",
+      "url": "https://github.com/genmoai/mochi",
+      "tags": ["Open Source", "AI Video", "Generation"],
+      "selfHostable": true,
+      "migrationDifficulty": "Hard",
+      "monthlyCostSaved": 45,
+      "votes": 385
     }
   ]
 }
