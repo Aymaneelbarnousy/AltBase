@@ -28,4 +28,5 @@ A lightweight, lightning-fast directory designed to help users discover free, op
   - **Community Upvoting**: Interactive upvote counter with clean SVG icons.
 - **Design Upgrade (No-Slop Refinement)**: Completely removed all emoji icons (`🔥`, `💰`, `🚀`), replacing them with minimalist SVG icons, clean borders, professional typography, and a Vercel/Linear-inspired SaaS aesthetic.
 - **Analytics Integration Live**: Added Umami Cloud tracking script (`9ec8da90-51c8-44d5-bbc6-f315234215bb`) to `app/layout.tsx`.
+- **SEO Dynamic Pages (`app/alternative/[id]/page.tsx`)**: Built static server-side generated landing pages for every tool to capture long-tail Google search traffic (e.g., `/alternative/notion`).
 - **Build Success**: Successfully ran `npm run build` with zero errors, generating optimized static pages ready for deployment on Vercel.

@@ -307,6 +307,20 @@
       "migrationDifficulty": "Hard",
       "monthlyCostSaved": 45,
       "votes": 385
+    },
+    {
+      "id": "coda-one",
+      "name": "Coda One",
+      "category": "AI & LLMs",
+      "pricing": "Freemium",
+      "replaces": "Paid AI Writers & Detectors",
+      "description": "All-in-one AI writing platform featuring an accurate AI content detector, text humanizer, and writing assistant.",
+      "url": "https://codaone.ai/?utm_source=altbase&utm_medium=directory&utm_campaign=backlinks",
+      "tags": ["AI Writing", "Detector", "Humanizer"],
+      "selfHostable": false,
+      "migrationDifficulty": "Easy",
+      "monthlyCostSaved": 20,
+      "votes": 120
     }
   ]
 }

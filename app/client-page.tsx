@@ -232,7 +232,9 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
                   </div>
                   
                   <div className="flex items-start justify-between mb-1">
-                    <h3 className="text-lg font-semibold text-slate-900 notranslate" translate="no">{tool.name}</h3>
+                    <a href={`/alternative/${tool.id}`} className="hover:underline">
+                      <h3 className="text-lg font-semibold text-slate-900 notranslate" translate="no">{tool.name}</h3>
+                    </a>
                     <button
                       onClick={() => handleVote(tool.id)}
                       className={`flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-md border transition ${
