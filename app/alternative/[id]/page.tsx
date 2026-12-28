@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import { notFound } from 'next/navigation'
+import ToolReviews from '../../../components/ToolReviews'
 
 interface Comparison {
   summary: string
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
 
   return {
     title: `${tool.name} vs ${tool.replaces} — Best Open-Source Alternative`,
-    description: `Compare ${tool.name} and ${tool.replaces}. See pros, cons, pricing, and why you should switch.`,
+    description: `Compare ${tool.name} and ${tool.replaces}. See pros, cons, pricing, and community reviews.`,
   }
 }
 
@@ -121,7 +122,7 @@ export default function ToolDetailPage({ params }: { params: { id: string } }) {
         </div>
       </div>
 
-      {/* Comparison Section (Crucial for SEO) */}
+      {/* Comparison Section */}
       {tool.comparison && (
         <div className="bg-white border border-slate-200 rounded-2xl p-8 shadow-xs mb-12">
           <h2 className="text-2xl font-bold text-slate-900 mb-4">
@@ -167,6 +168,9 @@ export default function ToolDetailPage({ params }: { params: { id: string } }) {
           </div>
         </div>
       )}
+
+      {/* Community Reviews Component */}
+      <ToolReviews toolId={tool.id} />
 
       {/* Tags */}
       <div className="flex flex-wrap gap-2">
