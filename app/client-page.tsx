@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { translations } from '../data/translations'
+import { supabase } from '../lib/supabase'
 
 interface Tool {
   id: string
@@ -32,13 +33,48 @@ export default function ClientPage({ initialTools }: { initialTools: Tool[] }) {
 
   const categories = ['All', 'Productivity', 'Design & Video', 'Development', 'AI & LLMs']
 
-  const handleVote = (id: string) => {
-    if (votedTools.includes(id)) {
-      setTools(tools.map(t => t.id === id ? { ...t, votes: t.votes - 1 } : t))
+  // Fetch real-time votes from Supabase on load
+  useEffect(() => {
+    const fetchVotes = async () => {
+      try {
+        const { data, error } = await supabase.from('tool_votes').select('*')
+        if (!error && data) {
+          setTools(prevTools => 
+            prevTools.map(tool => {
+              const found = data.find((d: any) => d.tool_id === tool.id)
+              return found ? { ...tool, votes: found.votes } : tool
+            })
+          )
+        }
+      } catch (err) {
+        console.error('Error loading votes:', err)
+      }
+    }
+    fetchVotes()
+  }, [])
+
+  const handleVote = async (id: string) => {
+    const currentTool = tools.find(t => t.id === id)
+    if (!currentTool) return
+
+    const isVoted = votedTools.includes(id)
+    const newVotes = isVoted ? currentTool.votes - 1 : currentTool.votes + 1
+
+    // Optimistic UI update
+    setTools(tools.map(t => t.id === id ? { ...t, votes: newVotes } : t))
+    if (isVoted) {
       setVotedTools(votedTools.filter(toolId => toolId !== id))
     } else {
-      setTools(tools.map(t => t.id === id ? { ...t, votes: t.votes + 1 } : t))
       setVotedTools([...votedTools, id])
+    }
+
+    // Update Supabase
+    try {
+      await supabase
+        .from('tool_votes')
+        .upsert({ tool_id: id, votes: newVotes }, { onConflict: 'tool_id' })
+    } catch (err) {
+      console.error('Error saving vote to Supabase:', err)
     }
   }
 
