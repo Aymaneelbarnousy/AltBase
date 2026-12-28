@@ -12,7 +12,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Easy",
       "monthlyCostSaved": 10,
-      "votes": 142
+      "votes": 142,
+      "comparison": {
+        "summary": "AppFlowy offers a local-first workspace experience similar to Notion, but with full open-source data ownership.",
+        "pros": ["100% Data privacy & ownership", "Local-first storage", "No subscription lock-in"],
+        "cons": ["Fewer advanced cloud templates than Notion", "Community-driven ecosystem"],
+        "verdict": "Choose AppFlowy if privacy and offline access are your top priorities. Choose Notion if you need instant cloud templates and heavy team collaboration."
+      }
     },
     {
       "id": "obsidian",
@@ -26,7 +32,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Medium",
       "monthlyCostSaved": 10,
-      "votes": 289
+      "votes": 289,
+      "comparison": {
+        "summary": "Obsidian stores all notes as plain Markdown files on your hard drive, ensuring your knowledge base lasts forever.",
+        "pros": ["Blazing fast performance", "Massive plugin community", "Total control over files"],
+        "cons": ["Not inherently collaborative in real-time", "Steeper learning curve"],
+        "verdict": "Choose Obsidian if you want absolute ownership over your notes in plain text. Choose Notion for structured databases and easy team sharing."
+      }
     },
     {
       "id": "davinci-resolve",
@@ -40,7 +52,13 @@
       "selfHostable": false,
       "migrationDifficulty": "Hard",
       "monthlyCostSaved": 55,
-      "votes": 310
+      "votes": 310,
+      "comparison": {
+        "summary": "DaVinci Resolve is the industry standard for Hollywood-grade color grading and a robust free editing suite.",
+        "pros": ["Incredible free tier with no watermarks", "Industry-leading color grading", "All-in-one audio and VFX"],
+        "cons": ["High hardware requirements", "Steeper learning curve than Premiere"],
+        "verdict": "Switch to DaVinci Resolve if you want professional-grade video editing without monthly Adobe subscription fees."
+      }
     },
     {
       "id": "opencut",
@@ -54,7 +72,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Easy",
       "monthlyCostSaved": 10,
-      "votes": 245
+      "votes": 245,
+      "comparison": {
+        "summary": "OpenCut brings quick, web-first creator editing workflows without CapCut's aggressive paywalls or data tracking.",
+        "pros": ["No account required", "Lightweight browser workflow", "Open source MIT license"],
+        "cons": ["Fewer trendy TikTok effects than commercial CapCut", "Newer ecosystem"],
+        "verdict": "Choose OpenCut if you want a fast, privacy-respecting video editor for quick creator workflows."
+      }
     },
     {
       "id": "gimp",
@@ -68,7 +92,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Medium",
       "monthlyCostSaved": 55,
-      "votes": 198
+      "votes": 198,
+      "comparison": {
+        "summary": "GIMP is the veteran open-source raster graphics editor capable of heavy photo retouching and painting.",
+        "pros": ["100% Free and open source", "Extensible with plugins", "Runs on low-spec hardware"],
+        "cons": ["Traditional UI compared to modern SaaS", "Lacks some proprietary Adobe AI features"],
+        "verdict": "Choose GIMP if you want a powerful, free Photoshop substitute without recurring subscription fees."
+      }
     },
     {
       "id": "inkscape",
@@ -82,7 +112,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Medium",
       "monthlyCostSaved": 30,
-      "votes": 165
+      "votes": 165,
+      "comparison": {
+        "summary": "Inkscape uses SVG as its primary format, making it a robust vector graphics editor for logos and illustrations.",
+        "pros": ["Native SVG format support", "Powerful node editing tools", "No subscription costs"],
+        "cons": ["UI can feel complex for beginners", "Performance heavy on massive vector files"],
+        "verdict": "Switch to Inkscape for professional vector design and illustration without paying for Adobe Illustrator."
+      }
     },
     {
       "id": "nuclear",
@@ -96,7 +132,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Easy",
       "monthlyCostSaved": 11,
-      "votes": 340
+      "votes": 340,
+      "comparison": {
+        "summary": "Nuclear aggregates free music sources into a clean, ad-free desktop player interface.",
+        "pros": ["Completely ad-free music listening", "Pulls from multiple open sources", "Desktop app experience"],
+        "cons": ["Dependent on third-party sources staying online", "No official mobile apps"],
+        "verdict": "Choose Nuclear to stream music without ads or monthly streaming subscription fees."
+      }
     },
     {
       "id": "cap-recorder",
@@ -110,7 +152,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Easy",
       "monthlyCostSaved": 15,
-      "votes": 210
+      "votes": 210,
+      "comparison": {
+        "summary": "Cap gives creators smooth screen recording and instant sharing without Loom's video limits or paywalls.",
+        "pros": ["Open source and lightweight", "Instant cloud sharing links", "No recording time limits"],
+        "cons": ["Fewer advanced auto-zoom analytics than paid Screen Studio", "Growing feature set"],
+        "verdict": "Choose Cap for fast screen recordings and walkthroughs without paying for Loom or Screen Studio."
+      }
     },
     {
       "id": "plane",
@@ -124,7 +172,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Easy",
       "monthlyCostSaved": 15,
-      "votes": 215
+      "votes": 215,
+      "comparison": {
+        "summary": "Plane provides sleek issue tracking and sprint planning with a speed and aesthetic comparable to Linear.",
+        "pros": ["Extremely fast keyboard-first UI", "Self-hostable with Docker", "Free open-source core"],
+        "cons": ["Smaller plugin ecosystem than Jira", "Requires server maintenance if self-hosted"],
+        "verdict": "Switch to Plane for modern software project management without per-seat Jira or Linear pricing."
+      }
     },
     {
       "id": "n8n",
@@ -138,7 +192,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Medium",
       "monthlyCostSaved": 30,
-      "votes": 380
+      "votes": 380,
+      "comparison": {
+        "summary": "n8n allows you to build complex multi-step automations without Zapier's punishing per-task pricing tiers.",
+        "pros": ["No per-task execution fees when self-hosted", "Advanced JavaScript/Python node scripting", "Visual node editor"],
+        "cons": ["Requires technical setup to self-host", "Self-hosting maintenance required"],
+        "verdict": "Choose n8n if you run high-volume automations and want to escape Zapier's costly execution limits."
+      }
     },
     {
       "id": "listmonk",
@@ -152,7 +212,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Medium",
       "monthlyCostSaved": 25,
-      "votes": 195
+      "votes": 195,
+      "comparison": {
+        "summary": "Listmonk is a lightning-fast, self-hosted newsletter manager that handles massive mailing lists without subscriber fees.",
+        "pros": ["Zero subscriber limits or monthly fees", "Incredible performance via Go", "Built-in campaign analytics"],
+        "cons": ["Requires setting up your own SMTP relay (like SES or SendGrid)", "Self-hosted"],
+        "verdict": "Switch to Listmonk to run newsletters at scale without Mailchimp's escalating contact-tier pricing."
+      }
     },
     {
       "id": "zulip",
@@ -166,7 +232,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Medium",
       "monthlyCostSaved": 12,
-      "votes": 220
+      "votes": 220,
+      "comparison": {
+        "summary": "Zulip uses unique threaded topics in chat channels, preventing conversations from turning into chaotic walls of text.",
+        "pros": ["Threaded topic conversations keep chat organized", "Fully open-source and self-hostable", "No message history limits"],
+        "cons": ["Different chat mental model than Slack", "Smaller integration library than Slack"],
+        "verdict": "Choose Zulip if your team suffers from chaotic Slack threads and needs structured, topic-based chat."
+      }
     },
     {
       "id": "jitsi",
@@ -180,7 +252,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Easy",
       "monthlyCostSaved": 15,
-      "votes": 290
+      "votes": 290,
+      "comparison": {
+        "summary": "Jitsi Meet provides instant, browser-based video meetings with no signup walls or 40-minute time limits.",
+        "pros": ["No accounts or downloads required", "Fully encrypted and self-hostable", "Unlimited meeting duration"],
+        "cons": ["Server bandwidth needed if self-hosting for heavy usage", "Fewer enterprise webinar tools than Zoom"],
+        "verdict": "Switch to Jitsi for instant, private video calls without Zoom subscription fees or meeting time limits."
+      }
     },
     {
       "id": "docmost",
@@ -194,7 +272,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Easy",
       "monthlyCostSaved": 10,
-      "votes": 175
+      "votes": 175,
+      "comparison": {
+        "summary": "Docmost is a real-time collaborative documentation tool designed specifically for team wikis and internal knowledge bases.",
+        "pros": ["Real-time collaborative editing", "Clean, modern wiki structure", "Self-hostable with Docker"],
+        "cons": ["Newer project with fewer advanced integrations", "Focused strictly on docs rather than databases"],
+        "verdict": "Choose Docmost if you need a clean, self-hosted team wiki to replace Confluence without user seat fees."
+      }
     },
     {
       "id": "formbricks",
@@ -208,7 +292,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Easy",
       "monthlyCostSaved": 25,
-      "votes": 160
+      "votes": 160,
+      "comparison": {
+        "summary": "Formbricks lets you embed gorgeous, privacy-first interactive surveys in your web app without Typeform costs.",
+        "pros": ["Privacy-first architecture", "Beautiful interactive survey UI", "In-product micro-surveys"],
+        "cons": ["Requires self-hosting for unlimited free responses", "Tailored primarily for web products"],
+        "verdict": "Switch to Formbricks to collect user feedback and surveys without expensive Typeform monthly plans."
+      }
     },
     {
       "id": "penpot",
@@ -222,7 +312,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Medium",
       "monthlyCostSaved": 15,
-      "votes": 240
+      "votes": 240,
+      "comparison": {
+        "summary": "Penpot is the first web-based collaborative design tool built natively on web standards (SVG) and open source.",
+        "pros": ["Uses native SVG and CSS Grid layouts", "100% Free and self-hostable", "Real-time designer collaboration"],
+        "cons": ["Smaller template library than Figma", "Ecosystem still growing"],
+        "verdict": "Choose Penpot if you want open-source collaborative design and prototyping without Figma's per-editor pricing."
+      }
     },
     {
       "id": "excalidraw",
@@ -236,7 +332,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Easy",
       "monthlyCostSaved": 10,
-      "votes": 315
+      "votes": 315,
+      "comparison": {
+        "summary": "Excalidraw provides an infinite virtual whiteboard with a distinct hand-drawn aesthetic for fast diagramming.",
+        "pros": ["Instant load time in browser", "Charming hand-drawn style", "End-to-end encrypted rooms"],
+        "cons": ["Less suited for complex corporate enterprise agile planning", "Simple focus"],
+        "verdict": "Switch to Excalidraw for quick sketching and architecture diagrams without Miro subscription costs."
+      }
     },
     {
       "id": "nocodb",
@@ -250,7 +352,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Medium",
       "monthlyCostSaved": 20,
-      "votes": 180
+      "votes": 180,
+      "comparison": {
+        "summary": "NocoDB connects to your SQL database and transforms it into a powerful smart spreadsheet interface like Airtable.",
+        "pros": ["Connects directly to MySQL, Postgres, SQLite", "Zero per-user database seat fees", "REST API generation"],
+        "cons": ["Requires an existing database backend", "Technical setup required"],
+        "verdict": "Choose NocoDB to turn your databases into Airtable-like spreadsheets without expensive team seat costs."
+      }
     },
     {
       "id": "open-webui",
@@ -264,7 +372,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Easy",
       "monthlyCostSaved": 20,
-      "votes": 412
+      "votes": 412,
+      "comparison": {
+        "summary": "Open WebUI is a stunning, feature-rich interface for running local AI models (via Ollama) or cloud LLM APIs.",
+        "pros": ["Full data privacy with local models", "Supports RAG document chats and web search", "Identical feel to ChatGPT"],
+        "cons": ["Requires local hardware if running models locally", "Self-hosted setup needed"],
+        "verdict": "Switch to Open WebUI to get a ChatGPT-like experience with complete data privacy and zero subscription fees."
+      }
     },
     {
       "id": "fooocus",
@@ -278,7 +392,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Easy",
       "monthlyCostSaved": 30,
-      "votes": 350
+      "votes": 350,
+      "comparison": {
+        "summary": "Fooocus combines the offline power of Stable Diffusion with Midjourney's effortless prompt generation.",
+        "pros": ["100% Free and offline", "No complex parameter tuning required", "Stunning cinematic output quality"],
+        "cons": ["Requires a dedicated GPU (Nvidia/AMD) on your PC", "Local installation required"],
+        "verdict": "Choose Fooocus to generate unlimited high-end AI images locally without Midjourney subscription fees."
+      }
     },
     {
       "id": "anythingllm",
@@ -292,7 +412,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Medium",
       "monthlyCostSaved": 40,
-      "votes": 275
+      "votes": 275,
+      "comparison": {
+        "summary": "AnythingLLM lets you upload PDFs, docs, and notes to chat with your files locally and privately.",
+        "pros": ["Complete document privacy", "Works out of the box on desktop", "Multi-user management"],
+        "cons": ["Resource intensive for very large document libraries", "Local setup needed"],
+        "verdict": "Switch to AnythingLLM to build private document chats without paying for expensive cloud AI knowledge tools."
+      }
     },
     {
       "id": "mochi-1",
@@ -306,7 +432,13 @@
       "selfHostable": true,
       "migrationDifficulty": "Hard",
       "monthlyCostSaved": 45,
-      "votes": 385
+      "votes": 385,
+      "comparison": {
+        "summary": "Mochi 1 is an open state-of-the-art video generation model delivering high-fidelity motion from text prompts.",
+        "pros": ["State-of-the-art open video motion", "Strong prompt adherence", "Open-weights model"],
+        "cons": ["Requires heavy GPU hardware to self-host", "Advanced technical setup"],
+        "verdict": "Explore Mochi 1 for cutting-edge open-source video generation capabilities without commercial video tool fees."
+      }
     },
     {
       "id": "coda-one",
@@ -320,7 +452,13 @@
       "selfHostable": false,
       "migrationDifficulty": "Easy",
       "monthlyCostSaved": 20,
-      "votes": 120
+      "votes": 120,
+      "comparison": {
+        "summary": "Coda One combines AI writing assistants, humanizers, and a free AI content detector in a single browser workflow.",
+        "pros": ["Free unlimited AI detector tool", "Multiple humanizer tones", "No login required for first run"],
+        "cons": ["Word limits on free writing tiers", "Cloud-based SaaS"],
+        "verdict": "Choose Coda One to verify and refine content without paying for multiple separate AI writing subscriptions."
+      }
     }
   ]
 }

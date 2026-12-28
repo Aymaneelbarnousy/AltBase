@@ -2,6 +2,13 @@ import fs from 'fs'
 import path from 'path'
 import { notFound } from 'next/navigation'
 
+interface Comparison {
+  summary: string
+  pros: string[]
+  cons: string[]
+  verdict: string
+}
+
 interface Tool {
   id: string
   name: string
@@ -15,6 +22,7 @@ interface Tool {
   migrationDifficulty: string
   monthlyCostSaved: number
   votes: number
+  comparison?: Comparison
 }
 
 function getTools(): Tool[] {
@@ -36,8 +44,8 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
   if (!tool) return {}
 
   return {
-    title: `${tool.name} — Best Open-Source Alternative to ${tool.replaces}`,
-    description: tool.description,
+    title: `${tool.name} vs ${tool.replaces} — Best Open-Source Alternative`,
+    description: `Compare ${tool.name} and ${tool.replaces}. See pros, cons, pricing, and why you should switch.`,
   }
 }
 
@@ -67,9 +75,11 @@ export default function ToolDetailPage({ params }: { params: { id: string } }) {
           </span>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-2">{tool.name}</h1>
+        <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-2">
+          {tool.name} vs <span className="text-indigo-600">{tool.replaces}</span>
+        </h1>
         <p className="text-lg text-slate-500 font-medium mb-6">
-          The best open-source & free alternative to <span className="text-indigo-600 font-semibold">{tool.replaces}</span>
+          Detailed comparison, pros, cons, and switching guide.
         </p>
 
         <p className="text-slate-600 text-base leading-relaxed mb-8">{tool.description}</p>
@@ -110,6 +120,53 @@ export default function ToolDetailPage({ params }: { params: { id: string } }) {
           <div className="text-base font-bold text-emerald-600">${tool.monthlyCostSaved * 12} / year</div>
         </div>
       </div>
+
+      {/* Comparison Section (Crucial for SEO) */}
+      {tool.comparison && (
+        <div className="bg-white border border-slate-200 rounded-2xl p-8 shadow-xs mb-12">
+          <h2 className="text-2xl font-bold text-slate-900 mb-4">
+            Why switch from {tool.replaces} to {tool.name}?
+          </h2>
+          <p className="text-slate-600 text-base leading-relaxed mb-6">
+            {tool.comparison.summary}
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+            <div className="bg-emerald-50/50 border border-emerald-100 rounded-xl p-5">
+              <h3 className="font-semibold text-emerald-900 mb-3 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                Pros of {tool.name}
+              </h3>
+              <ul className="space-y-2 text-sm text-slate-700">
+                {tool.comparison.pros.map((pro, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="text-emerald-600 font-bold">✓</span> {pro}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-amber-50/50 border border-amber-100 rounded-xl p-5">
+              <h3 className="font-semibold text-amber-900 mb-3 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-amber-500"></span>
+                Limitations to Consider
+              </h3>
+              <ul className="space-y-2 text-sm text-slate-700">
+                {tool.comparison.cons.map((con, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="text-amber-600 font-bold">✕</span> {con}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-5">
+            <h3 className="font-semibold text-slate-900 mb-2">Our Verdict</h3>
+            <p className="text-sm text-slate-600 leading-relaxed">{tool.comparison.verdict}</p>
+          </div>
+        </div>
+      )}
 
       {/* Tags */}
       <div className="flex flex-wrap gap-2">
